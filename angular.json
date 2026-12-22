@@ -185,20 +185,24 @@
     "slidecontent-angular": {
       "projectType": "library",
       "root": "projects/slidecontent-angular",
-      "sourceRoot": "projects/slidecontent-angular/src",
+      "sourceRoot": "projects/slidecontent-angular",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/slidecontent-angular/ng-package.json"
+            "tsConfig": "projects/slidecontent-angular/tsconfig.lib.json",
+            "outputPath": "dist/slidecontent-angular",
+            "allowedNonPeerDependencies": [
+              "hammerjs"
+            ]
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/slidecontent-angular/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/slidecontent-angular/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
           "defaultConfiguration": "production"

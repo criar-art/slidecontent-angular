@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { BaseModule } from "src/app/components/base/base.module";
+import { BaseModule } from "../../components/base/base.module";
 
 import { HomeComponent } from "./home.component";
 

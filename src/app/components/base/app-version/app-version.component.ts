@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import pkg from '../../../../../package.json';
 
@@ -6,6 +6,7 @@ import pkg from '../../../../../package.json';
     selector: 'app-version',
     templateUrl: './app-version.component.html',
     styleUrls: ['./app-version.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppVersionComponent implements OnInit {

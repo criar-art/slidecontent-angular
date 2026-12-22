@@ -8,6 +8,18 @@ To install the `slidecontent-angular` library via npm, run the following command
 npm install slidecontent-angular
 ```
 
+## Compatibility
+
+| slidecontent-angular | Angular |
+| --- | --- |
+| 3.x | 21.2+ / 22.x |
+| 2.x | 21.x |
+| 1.x | 18.x |
+
+Requires Node.js `^22.22.3 || ^24.15.0` (same as Angular 22) for development.
+
+Using an older Angular version? Install the matching major version, e.g. `npm install slidecontent-angular@2`.
+
 After installation, you'll need to import the `SlideContentAngular` into your Angular module to start using the components provided by the library.
 
 ## Usage
