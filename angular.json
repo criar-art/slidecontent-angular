@@ -16,39 +16,16 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
-      "i18n": {
-        "sourceLocale": "pt",
-        "locales": {
-          "en": {
-            "translation": "src/locale/messages.en.xlf"
-          },
-          "es": {
-            "translation": "src/locale/messages.es.xlf"
-          },
-          "ru": {
-            "translation": "src/locale/messages.ru.xlf"
-          },
-          "zh": {
-            "translation": "src/locale/messages.zh.xlf"
-          },
-          "fr": {
-            "translation": "src/locale/messages.fr.xlf"
-          }
-        }
-      },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
             "outputPath": {
-              "base": "dist/slidecontent-angular"
+              "base": "dist/slidecontent-angular-app"
             },
             "index": "src/index.html",
-            "localize": true,
-            "i18nMissingTranslation": "error",
             "polyfills": [
-              "src/polyfills.ts",
-              "@angular/localize/init"
+              "src/polyfills.ts"
             ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
@@ -68,12 +45,12 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kb",
-                  "maximumError": "1mb"
+                  "maximumError": "2mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
                 }
               ],
               "fileReplacements": [
@@ -83,36 +60,6 @@
                 }
               ],
               "outputHashing": "all"
-            },
-            "pt": {
-              "localize": [
-                "pt"
-              ]
-            },
-            "en": {
-              "localize": [
-                "en"
-              ]
-            },
-            "es": {
-              "localize": [
-                "es"
-              ]
-            },
-            "ru": {
-              "localize": [
-                "ru"
-              ]
-            },
-            "zh": {
-              "localize": [
-                "zh"
-              ]
-            },
-            "fr": {
-              "localize": [
-                "fr"
-              ]
             },
             "development": {
               "optimization": false,
@@ -129,35 +76,11 @@
             "production": {
               "buildTarget": "slidecontent-angular-app:build:production"
             },
-            "pt": {
-              "buildTarget": "slidecontent-angular-app:build:development,pt"
-            },
-            "en": {
-              "buildTarget": "slidecontent-angular-app:build:development,en"
-            },
-            "es": {
-              "buildTarget": "slidecontent-angular-app:build:development,es"
-            },
-            "ru": {
-              "buildTarget": "slidecontent-angular-app:build:development,ru"
-            },
-            "zh": {
-              "buildTarget": "slidecontent-angular-app:build:development,zh"
-            },
-            "fr": {
-              "buildTarget": "slidecontent-angular-app:build:development,fr"
-            },
             "development": {
               "buildTarget": "slidecontent-angular-app:build:development"
             }
           },
           "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular/build:extract-i18n",
-          "options": {
-            "buildTarget": "slidecontent-angular-app:build"
-          }
         },
         "test": {
           "builder": "@angular/build:karma",
@@ -165,7 +88,7 @@
             "main": "src/test.ts",
             "polyfills": [
               "src/polyfills.ts",
-              "@angular/localize/init"
+              "zone.js/testing"
             ],
             "tsConfig": "tsconfig.spec.json",
             "karmaConfig": "karma.conf.js",
@@ -192,10 +115,7 @@
           "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/slidecontent-angular/tsconfig.lib.json",
-            "outputPath": "dist/slidecontent-angular",
-            "allowedNonPeerDependencies": [
-              "hammerjs"
-            ]
+            "outputPath": "dist/slidecontent-angular"
           },
           "configurations": {
             "production": {

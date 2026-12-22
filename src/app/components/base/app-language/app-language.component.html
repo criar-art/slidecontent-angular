@@ -1,8 +1,0 @@
-<section class="language">
-  @for (language of languages; track language) {
-  <a [href]="getUrl(language)" (click)="changeLanguage(language)" [class.actived]="isLanguageActive(language)">
-    <img [src]="getImageUrl(language)" [alt]="language" />
-    {{language}}
-  </a>
-  }
-</section>

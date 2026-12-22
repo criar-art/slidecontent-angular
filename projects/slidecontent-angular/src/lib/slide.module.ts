@@ -1,12 +1,11 @@
 import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
 
 import { SlideContent } from "./slide-content/slide-content.component";
 import { SlideItem } from "./slide-item/slide-item.component";
 
+/** Kept for NgModule apps: standalone components can also be imported directly. */
 @NgModule({
-  declarations: [SlideContent, SlideItem],
+  imports: [SlideContent, SlideItem],
   exports: [SlideContent, SlideItem],
-  imports: [CommonModule],
 })
 export class SlideContentAngular {}

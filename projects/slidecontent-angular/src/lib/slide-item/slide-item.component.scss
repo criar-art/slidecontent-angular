@@ -1,50 +1,65 @@
 .slide-item {
+  margin: 0;
   align-items: center;
-  bottom: 0;
   display: flex;
-  height: 100%;
+  inset: 0;
   justify-content: center;
-  left: 0;
   opacity: 0;
+  pointer-events: none;
   position: absolute;
-  right: 0;
-  top: 0;
-  transition: 0.3s;
-  &.actived {
-    opacity: 1;
-    z-index: 1;
-    h1 {
-      animation: 3s opacityDelay;
-    }
-  }
-  * {
-    pointer-events: none;
-  }
-  img {
-    min-width: 100%;
-    min-height: 100%;
-  }
-  h1 {
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(5px);
-    text-shadow: 1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff,
-      0 0 5px #fff;
-    box-shadow: 0 0 10px 5px rgba(#fff, 0.5);
-    font-size: 2em;
-    left: 50%;
-    margin: 0;
-    padding: 0.5em;
-    position: absolute;
-    text-align: center;
-    top: 50%;
-    transform: translateX(-50%) translateY(-50%);
-    width: 100%;
-    user-select: none;
-    z-index: 1;
-  }
+  transition: opacity var(--slidecontent-transition, 0.3s);
 }
 
-@keyframes opacityDelay {
+.slide-item.actived {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.slide-item.actived h1 {
+  animation: 3s slide-item-title;
+}
+
+.slide-link {
+  align-items: center;
+  color: #000;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+  text-decoration: none;
+}
+
+img {
+  height: 100%;
+  object-fit: var(--sc-fit, cover);
+  pointer-events: none;
+  width: 100%;
+}
+
+h1 {
+  backdrop-filter: blur(5px);
+  background: var(--slidecontent-title-background, var(--sc-title-background, rgba(255, 255, 255, 0.2)));
+  box-shadow: var(--sc-title-box-shadow, 0 0 10px 5px rgba(255, 255, 255, 0.5));
+  color: var(--slidecontent-title-color, var(--sc-title-color, inherit));
+  box-sizing: border-box;
+  font-size: 2em;
+  font-weight: normal;
+  left: 50%;
+  margin: 0;
+  padding: 0.5em;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  text-shadow: var(--sc-title-shadow, 1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff, 0 0 5px #fff);
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  user-select: none;
+  width: 100%;
+  z-index: 1;
+}
+
+@keyframes slide-item-title {
   0% {
     opacity: 0;
   }

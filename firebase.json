@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "dist/slidecontent-angular/browser",
+    "public": "dist/slidecontent-angular-app/browser",
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -8,35 +8,8 @@
     ],
     "rewrites": [
       {
-        "source": "/en/**",
-        "destination": "/en/index.html"
-      },
-      {
-        "source": "/pt/**",
-        "destination": "/pt/index.html"
-      },
-      {
-        "source": "/es/**",
-        "destination": "/es/index.html"
-      },
-      {
-        "source": "/ru/**",
-        "destination": "/ru/index.html"
-      },
-      {
-        "source": "/zh/**",
-        "destination": "/zh/index.html"
-      },
-      {
-        "source": "/fr/**",
-        "destination": "/fr/index.html"
-      }
-    ],
-    "redirects": [
-      {
-        "source": "/",
-        "destination": "/pt",
-        "type": 301
+        "source": "**",
+        "destination": "/index.html"
       }
     ]
   }

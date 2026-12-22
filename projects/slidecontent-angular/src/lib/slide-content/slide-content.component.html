@@ -1,37 +1,81 @@
 <section
+  #root
   class="slide-content"
-  [ngClass]="{ squared: squared, border: border, type }"
-  >
-  <div class="slide-contents" #slideWrapper (click)="openUrl($event)">
-    <ng-content></ng-content>
+  [class]="[type || '', 'variant-' + (variant || 'default')]"
+  [class.border]="border"
+  [class.squared]="squared"
+  [class.swipe]="swipe"
+  [class.is-fullscreen]="isFullscreen()"
+  [style.--slidecontent-height]="heightValue"
+  [attr.aria-label]="name || null"
+  aria-roledescription="carousel"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp()"
+  (pointercancel)="onPointerUp()"
+  (pointerenter)="onPointerEnter($event)"
+  (pointerleave)="onPointerLeave()"
+  (focusin)="onFocusIn($event)"
+  (focusout)="onFocusOut($event)"
+  (keydown)="onKeydown($event)"
+  (click)="onClickCapture($event)"
+  (dragstart)="$event.preventDefault()"
+>
+  <div class="slide-contents" [attr.aria-live]="autoplaying() ? 'off' : 'polite'">
+    <ng-content />
   </div>
   @if (nav) {
     <div class="slide-navigation">
       <button
         class="btn prev"
         type="button"
-        name="button"
-        (click)="prevHandler()"
-        i18n="@@to_left"
-        >
-      Ir para a esquerda
-    </button>
+        [attr.aria-label]="labelPrev"
+        [disabled]="!canPrev()"
+        (click)="userGo(activeIndex() - 1)"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+        </svg>
+      </button>
       <button
         class="btn next"
         type="button"
-        name="button"
-        (click)="nextHandler()"
-        i18n="@@to_right"
-        >
-      Ir para a direita
-    </button>
+        [attr.aria-label]="labelNext"
+        [disabled]="!canNext()"
+        (click)="userGo(activeIndex() + 1)"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path fill="currentColor" d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z" />
+        </svg>
+      </button>
     </div>
+  }
+  @if (fullscreen && canFullscreen()) {
+    <button
+      class="fullscreen-btn"
+      type="button"
+      [attr.aria-label]="isFullscreen() ? labelExitFullscreen : labelFullscreen"
+      (click)="toggleFullscreen()"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        @if (isFullscreen()) {
+          <path fill="currentColor" d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z" />
+        } @else {
+          <path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" />
+        }
+      </svg>
+    </button>
+  }
+  @if (showBullets) {
     <div class="slide-bullets">
-      @for (slide of slides; track slide; let i = $index) {
+      @for (slide of slides(); track slide; let i = $index) {
         <button
           class="bullet"
-          [class.active]="i === activeSlideIndex"
-          (click)="bulletHandler(i)"
+          type="button"
+          [class.active]="i === activeIndex()"
+          [attr.aria-label]="labelBullet + ' ' + (i + 1)"
+          [attr.aria-current]="i === activeIndex() ? 'true' : null"
+          (click)="userGo(i)"
         ></button>
       }
     </div>

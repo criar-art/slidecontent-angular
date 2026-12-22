@@ -16,11 +16,6 @@
     "experimentalDecorators": true,
     "resolveJsonModule": true,
     "moduleResolution": "bundler",
-    "paths": {
-      "slidecontent-angular": [
-        "./dist/slidecontent-angular"
-      ]
-    },
     "importHelpers": true,
     "target": "ES2022",
     "module": "es2020",
