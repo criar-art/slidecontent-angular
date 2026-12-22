@@ -18,9 +18,9 @@
     "@angular/forms": "^22.3.4",
     "@angular/platform-browser": "^22.3.4",
     "@angular/router": "^22.3.4",
-    "angular-techs-logos": "^1.0.5",
+    "angular-techs-logos": "^2.0.1",
     "rxjs": "~7.8.1",
-    "slidecontent-angular": "^2.0.2",
+    "slidecontent-angular": "^3.0.0",
     "tslib": "^2.8.0",
     "uuid": "^11.0.2",
     "zone.js": "~0.15.0"
@@ -42,15 +42,5 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "^6.0.3"
-  },
-  "overrides": {
-    "angular-techs-logos": {
-      "@angular/common": "$@angular/common",
-      "@angular/core": "$@angular/core"
-    },
-    "slidecontent-angular": {
-      "@angular/common": "$@angular/common",
-      "@angular/core": "$@angular/core"
-    }
   }
 }
