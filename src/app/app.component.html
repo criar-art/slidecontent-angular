@@ -1,7 +1,77 @@
-<div class="app">
-  <app-header></app-header>
-  <main>
-    <router-outlet></router-outlet>
-  </main>
-  <app-footer class="footer-container"></app-footer>
-</div>
+<nucleus-angular-app [config]="configNucleus">
+  <nucleus-box class="example" title="Navigation without automatic animation">
+    <nucleus-code language="html">{{ examples.navigation }}</nucleus-code>
+    <slide-content name="Example 1" [nav]="true" [animation]="{ disabled: true }">
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" [actived]="true" />
+      <slide-item title="Modern Office" img="assets/new-york.jpg" [titleHidden]="true" />
+      <slide-item title="Moto Life" img="assets/motorcycle.jpg" [titleHidden]="true" />
+    </slide-content>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Without navigation">
+    <nucleus-code language="html">{{ examples.noNavigation }}</nucleus-code>
+    <slide-content name="Example 2">
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
+    </slide-content>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Prop animation: time and direction">
+    <nucleus-code language="html">{{ examples.animation }}</nucleus-code>
+    <slide-content name="Example 3" [nav]="true" [animation]="{ direction: 'prev', time: 10000 }">
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
+    </slide-content>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Prop border">
+    <nucleus-code language="html">{{ examples.border }}</nucleus-code>
+    <slide-content name="Example 4" [nav]="true" border>
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" [actived]="true" />
+    </slide-content>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Prop squared">
+    <nucleus-code language="html">{{ examples.squared }}</nucleus-code>
+    <slide-content name="Example 5" [nav]="true" border squared>
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" [actived]="true" />
+    </slide-content>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Slides with links">
+    <nucleus-code language="html">{{ examples.link }}</nucleus-code>
+    <slide-content name="Example 6" [nav]="true">
+      <slide-item
+        title="slidecontent-angular on npm"
+        img="assets/new-york.jpg"
+        url="https://www.npmjs.com/package/slidecontent-angular"
+        target="_blank"
+      />
+      <slide-item title="Moto Life" img="assets/motorcycle.jpg" [titleHidden]="true" />
+    </slide-content>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Labels of the buttons">
+    <nucleus-code language="html">{{ examples.labels }}</nucleus-code>
+    <slide-content
+      name="Exemplo 7"
+      [nav]="true"
+      labelPrev="Slide anterior"
+      labelNext="Próximo slide"
+      labelBullet="Ir para o slide"
+    >
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Fé em Deus" img="assets/faveladascriancas.jpg" />
+    </slide-content>
+    <p>The buttons show icons: the labels are read by screen readers (aria-label).</p>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="How it works">
+    <p>The <code>slide-item</code> children of <code>slide-content</code> are the slides, in page order. The first one with <code>[actived]="true"</code> starts visible, otherwise the first one.</p>
+    <p>Slides change by the buttons, the bullets, a swipe (mouse, pen or touch) or the automatic animation, every 6 seconds by default. A manual change restarts the countdown.</p>
+    <p>The <code>(change)</code> output sends the index of the visible slide.</p>
+  </nucleus-box>
+</nucleus-angular-app>

@@ -1,24 +1,37 @@
-import { ComponentFixture, TestBed, waitForAsync } from "@angular/core/testing";
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { SlideItem } from "./slide-item.component";
 
 describe("SlideItem", () => {
-  let component: SlideItem;
   let fixture: ComponentFixture<SlideItem>;
-
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [SlideItem],
-    }).compileComponents();
-  }));
+  let element: HTMLElement;
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SlideItem);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    fixture.componentRef.setInput("title", "City");
+    fixture.componentRef.setInput("img", "city.jpg");
+    element = fixture.nativeElement;
   });
 
-  it("should create", () => {
-    expect(component).toBeTruthy();
+  it("renders the title and image", () => {
+    fixture.detectChanges();
+    expect(element.querySelector("h1")!.textContent).toBe("City");
+    expect(element.querySelector("img")!.getAttribute("alt")).toBe("City");
+  });
+
+  it("renders a link with url", () => {
+    fixture.componentRef.setInput("url", "https://example.com/");
+    fixture.componentRef.setInput("target", "_blank");
+    fixture.detectChanges();
+    const link = element.querySelector("a")!;
+    expect(link.getAttribute("href")).toBe("https://example.com/");
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+  });
+
+  it("keeps the title as alt text with titleHidden", () => {
+    fixture.componentRef.setInput("titleHidden", true);
+    fixture.detectChanges();
+    expect(element.querySelector("h1")).toBeNull();
+    expect(element.querySelector("img")!.getAttribute("alt")).toBe("City");
   });
 });

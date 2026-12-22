@@ -1,6 +1,6 @@
 {
   "name": "slidecontent-angular",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "author": "lucasferreiralimax (https://github.com/lucasferreiralimax)",
   "exports": {
     ".": "./src/public-api.ts"
@@ -20,11 +20,8 @@
   ],
   "peerDependencies": {
     "@angular/common": "^21.2.0 || ^22.0.0",
-    "@angular/core": "^21.2.0 || ^22.0.0",
-    "hammerjs": "^2.0.8"
+    "@angular/core": "^21.2.0 || ^22.0.0"
   },
-  "dependencies": {
-    "hammerjs": "^2.0.8"
-  },
-  "sideEffects": false
+  "sideEffects": false,
+  "description": "Content slider components for Angular: navigation buttons, bullets, swipe and automatic animation"
 }

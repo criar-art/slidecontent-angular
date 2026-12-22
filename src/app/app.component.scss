@@ -1,13 +1,13 @@
-.app {
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-font-smoothing: antialiased;
-  color: var(--main-color);
-  font-family: 'Avenir', Helvetica, Arial, sans-serif;
-  text-align: center;
-  min-height: calc(100vh - 40px);
+::ng-deep .nucleus-box.example {
   display: flex;
   flex-direction: column;
-  .footer-container {
-    margin-top: auto;
+  gap: 1rem;
+
+  p {
+    margin: 0;
+  }
+
+  .slide-content {
+    width: 100%;
   }
 }

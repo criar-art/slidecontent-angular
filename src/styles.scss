@@ -1,43 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
-@use "./reset";
-
-@font-face {
-  font-family: 'Font Awesome 6 Free';
-  font-style: normal;
-  font-weight: 900;
-  font-display: block;
-  src: url("assets/webfonts/fa-solid-900.woff2") format("woff2"), url("assets/webfonts/fa-solid-900.ttf") format("truetype");
+/* Styles of the demo examples */
+.favela h1 {
+  font-family: 'Great Vibes', cursive;
 }
 
-:root {
-  --primary: #dd0031;
-  --secondary: #8750c3;
-  --main-color: #2c3e50;
-}
-
-html {
-  background: var(--main-color);
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  background: #fff;
-  &:before,
-  &:after {
-    content: "";
-    display: flex;
-    height: 20px;
-    background: var(--primary);
-    background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
-    box-shadow: 0 0 0 1px #fff, 0 0 20px rgba(0,0,0,.4);
-  }
-}
-
-b {
-  font-weight: bold;
-}
-
-figure {
-  margin: 0px !important;
+.favela img {
+  filter: saturate(2) brightness(1.2);
 }

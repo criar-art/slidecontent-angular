@@ -1,112 +1,105 @@
+:host {
+  display: block;
+}
+
 .slide-content {
+  background: #fff;
   border-radius: 10px;
+  box-sizing: border-box;
   color: #000;
+  cursor: grab;
   margin: 0 auto;
   max-height: 100vh;
   max-width: 1000px;
   min-height: 300px;
   overflow: hidden;
   position: relative;
+  touch-action: pan-y;
+  user-select: none;
   width: calc(100% - 20px);
-  background: #fff;
-  cursor: grab;
 
   &:active {
     cursor: grabbing;
   }
+
   &.border {
     box-shadow: 0 0 0 2px #fff, 0 0 0 3px #222, 0 5px 20px rgba(0, 0, 0, 0.5);
   }
-  &.squared {
+
+  &.squared,
+  &.squared .btn,
+  &.squared .bullet {
     border-radius: 0;
-    .slide-navigation .btn,
-    .slide-bullets .bullet {
-      border-radius: 0;
-    }
   }
-  .btn {
-    background: #fff;
-    border: 1px solid #444;
-    border-radius: 100%;
-    box-shadow: 0 0 0 2px rgba(#fff, 0.5), 0 0 10px 10px rgba(#000, 0.1);
-    cursor: pointer;
-    font-size: 0;
-    font-weight: bold;
-    height: 40px;
-    outline: none;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    transition: 0.3s all;
-    user-select: none;
-    width: 40px;
-    z-index: 1;
-    &:hover {
-      background: #444;
-      border: 1px solid #fff;
-      box-shadow: 0 0 10px 10px rgba(#fff, 0.5);
-      color: #fff;
-      transform: translateY(-50%) scale(1.2);
-      &:before,
-      &:after {
-        color: #fff;
-      }
-    }
-    &:before,
-    &:after {
-      font-family: "Font Awesome 6 Free";
-      background: transparent;
-      content: "";
-      color: #444;
-      font-size: 1.5rem;
-      display: flex;
-      text-rendering: auto;
-      -webkit-font-smoothing: antialiased;
-      transform: translateX(5px);
-    }
+}
+
+.btn {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #444;
+  border-radius: 100%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5), 0 0 10px 10px rgba(0, 0, 0, 0.1);
+  color: #444;
+  cursor: pointer;
+  display: flex;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: 0.3s all;
+  width: 40px;
+  z-index: 2;
+
+  &:hover,
+  &:focus-visible {
+    background: #444;
+    border-color: #fff;
+    box-shadow: 0 0 10px 10px rgba(255, 255, 255, 0.5);
+    color: #fff;
+    transform: translateY(-50%) scale(1.2);
   }
-  .prev {
-    left: 10px;
-    &:before {
-      content: "\f053";
-    }
-    &:active {
-      transform: translateX(-5px) translateY(-50%) scale(1.2);
-    }
+}
+
+.prev {
+  left: 10px;
+
+  &:active {
+    transform: translateX(-5px) translateY(-50%) scale(1.2);
   }
-  .next {
-    right: 10px;
-    &:before {
-      content: "\f054";
-    }
-    &:active {
-      transform: translateX(5px) translateY(-50%) scale(1.2);
-    }
+}
+
+.next {
+  right: 10px;
+
+  &:active {
+    transform: translateX(5px) translateY(-50%) scale(1.2);
   }
 }
 
 .slide-bullets {
+  bottom: 20px;
   display: flex;
   justify-content: center;
-  margin-top: 10px;
-  z-index: 10;
-  position: absolute;
-  bottom: 20px;
   left: 50%;
+  position: absolute;
   transform: translateX(-50%);
+  z-index: 2;
+}
 
-  .bullet {
-    width: 30px;
-    height: 10px;
-    border-radius: 10px;
-    background-color: #fff;
-    margin: 0 5px;
-    border: 2px solid #fff;
-    cursor: pointer;
+.bullet {
+  background-color: #fff;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  height: 10px;
+  margin: 0 5px;
+  padding: 0;
+  width: 30px;
 
-    &.active {
-      background-color: rgba(#444, 0.5);
-      cursor: default;
-    }
+  &.active {
+    background-color: rgba(68, 68, 68, 0.5);
+    cursor: default;
   }
 }

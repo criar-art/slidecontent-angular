@@ -1,5 +1,3 @@
-/// <reference types="@angular/localize" />
-
 import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
 import { platformBrowser } from '@angular/platform-browser';
 

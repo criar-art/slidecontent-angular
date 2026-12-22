@@ -1,13 +1,29 @@
 <figure
   class="slide-item"
-  [ngClass]="{ actived: actived }"
-  [attr.data-url]="url"
-  role="tabpanel"
-  [attr.aria-labelledby]="slideId"
-  [attr.aria-hidden]="!actived"
+  [class.actived]="isActive()"
+  role="group"
+  aria-roledescription="slide"
+  [attr.aria-hidden]="isActive() ? 'false' : 'true'"
+  [attr.aria-labelledby]="title && !titleHidden ? slideId : null"
 >
-  @if (!titleHidden) {
+  @if (url) {
+    <a
+      class="slide-link"
+      [href]="url"
+      [attr.target]="target || null"
+      [attr.rel]="target === '_blank' ? 'noopener noreferrer' : null"
+      [attr.tabindex]="isActive() ? null : -1"
+    >
+      <ng-container *ngTemplateOutlet="content" />
+    </a>
+  } @else {
+    <ng-container *ngTemplateOutlet="content" />
+  }
+</figure>
+
+<ng-template #content>
+  @if (title && !titleHidden) {
     <h1 [id]="slideId">{{ title }}</h1>
   }
-  <img [alt]="title" [src]="img" />
-</figure>
+  <img [src]="img" [alt]="title || ''" draggable="false" />
+</ng-template>

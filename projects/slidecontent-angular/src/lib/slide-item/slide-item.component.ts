@@ -1,25 +1,32 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from "@angular/core";
-import * as uuid from "uuid";
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  signal,
+} from "@angular/core";
+import { NgTemplateOutlet } from "@angular/common";
+
+let nextId = 0;
 
 @Component({
-    selector: "slide-item",
-    templateUrl: "./slide-item.component.html",
-    styleUrls: ["./slide-item.component.scss"],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: "slide-item",
+  templateUrl: "./slide-item.component.html",
+  styleUrls: ["./slide-item.component.scss"],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgTemplateOutlet],
 })
-export class SlideItem implements OnInit {
-  @Input("actived") actived: boolean;
-  @Input("title") title: string;
-  @Input("img") img: string;
-  @Input("url") url: string;
-  @Input("target") target: string;
-  @Input("titleHidden") titleHidden: boolean;
-  slideId: string;
+export class SlideItem {
+  /** Starts as the visible slide. */
+  @Input({ transform: booleanAttribute }) actived = false;
+  @Input() title = "";
+  @Input() img = "";
+  @Input() url?: string;
+  @Input() target?: string;
+  /** Use the title only as the image alt text. */
+  @Input({ transform: booleanAttribute }) titleHidden = false;
 
-  constructor() {
-    this.slideId = "slide-id-" + uuid.v4();
-  }
-
-  ngOnInit() {}
+  /** Set by the parent slide-content. */
+  readonly isActive = signal(false);
+  readonly slideId = `slide-item-${nextId++}`;
 }
