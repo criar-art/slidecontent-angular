@@ -21,8 +21,10 @@ import { SlideItem } from "../slide-item/slide-item.component";
       [swipe]="swipe"
       [height]="height"
       [variant]="variant"
+      [fullscreen]="fullscreen"
       labelPrev="Anterior"
       (change)="changes.push($event)"
+      (fullscreenChange)="fullscreenChanges.push($event)"
     >
       <slide-item title="A" img="a.jpg" />
       <slide-item title="B" img="b.jpg" [actived]="activeB" />
@@ -40,6 +42,8 @@ class HostComponent {
   swipe = true;
   height?: number | string;
   variant: SlideContentVariant = "default";
+  fullscreen = false;
+  fullscreenChanges: boolean[] = [];
   changes: number[] = [];
 }
 
@@ -217,7 +221,10 @@ describe("SlideContent", () => {
       fixture.detectChanges();
       expect(activeTitle()).toBe("B");
       expect(element.querySelector(".slide-contents")!.getAttribute("aria-live")).toBe("off");
-      section.dispatchEvent(new FocusEvent("focusin"));
+      // keyboard focus (focus-visible) pauses
+      const next = element.querySelector(".btn.next") as HTMLButtonElement;
+      spyOn(next, "matches").and.returnValue(true);
+      next.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
       jasmine.clock().tick(3000);
       fixture.detectChanges();
       expect(activeTitle()).toBe("B");
@@ -225,5 +232,64 @@ describe("SlideContent", () => {
       fixture.destroy();
       jasmine.clock().uninstall();
     }
+  });
+
+  it("keeps animating after a mouse click on a button", () => {
+    jasmine.clock().install();
+    try {
+      create((host) => (host.animation = { time: 1000 }));
+      const next = element.querySelector(".btn.next") as HTMLButtonElement;
+      spyOn(next, "matches").and.returnValue(false);
+      next.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+      jasmine.clock().tick(1000);
+      fixture.detectChanges();
+      expect(activeTitle()).toBe("B");
+    } finally {
+      fixture.destroy();
+      jasmine.clock().uninstall();
+    }
+  });
+
+  describe("fullscreen", () => {
+    let current: Element | null = null;
+    const fire = () => document.dispatchEvent(new Event("fullscreenchange"));
+
+    beforeEach(() => {
+      current = null;
+      spyOnProperty(document, "fullscreenEnabled", "get").and.returnValue(true);
+      spyOnProperty(document, "fullscreenElement", "get").and.callFake(() => current);
+      spyOn(HTMLElement.prototype, "requestFullscreen").and.callFake(function (this: HTMLElement) {
+        current = this;
+        fire();
+        return Promise.resolve();
+      });
+      spyOn(document, "exitFullscreen").and.callFake(() => {
+        current = null;
+        fire();
+        return Promise.resolve();
+      });
+    });
+
+    it("shows the button only with the fullscreen input", () => {
+      create();
+      expect(element.querySelector(".fullscreen-btn")).toBeNull();
+      fixture.componentInstance.fullscreen = true;
+      fixture.detectChanges();
+      expect(element.querySelector(".fullscreen-btn")).not.toBeNull();
+    });
+
+    it("enters and leaves fullscreen and emits fullscreenChange", async () => {
+      create((host) => (host.fullscreen = true));
+      click(".fullscreen-btn");
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(element.querySelector(".slide-content")!.classList).toContain("is-fullscreen");
+      expect(element.querySelector(".fullscreen-btn")!.getAttribute("aria-label")).toBe("Exit fullscreen");
+      click(".fullscreen-btn");
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(element.querySelector(".slide-content")!.classList).not.toContain("is-fullscreen");
+      expect(fixture.componentInstance.fullscreenChanges).toEqual([true, false]);
+    });
   });
 });

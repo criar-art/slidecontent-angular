@@ -6,6 +6,7 @@ import {
   computed,
   ContentChildren,
   DestroyRef,
+  ElementRef,
   inject,
   Input,
   OnChanges,
@@ -14,9 +15,18 @@ import {
   QueryList,
   signal,
   SimpleChanges,
+  ViewChild,
 } from "@angular/core";
-import { isPlatformBrowser } from "@angular/common";
+import { DOCUMENT, isPlatformBrowser } from "@angular/common";
 import { SlideItem } from "../slide-item/slide-item.component";
+import {
+  exitFullscreen,
+  FULLSCREEN_EVENTS,
+  fullscreenElement,
+  fullscreenSupported,
+  isKeyboardFocus,
+  requestFullscreen,
+} from "../fullscreen";
 
 export interface SlideContentAnimation {
   /** Interval between slides in ms (default 6000). */
@@ -71,11 +81,22 @@ export class SlideContent implements AfterContentInit, OnChanges {
   @Input() labelPrev = "Previous slide";
   @Input() labelNext = "Next slide";
   @Input() labelBullet = "Go to slide";
+  /** Show a button that puts the slider in fullscreen (when the browser supports it). */
+  @Input({ transform: booleanAttribute }) fullscreen = false;
+  @Input() labelFullscreen = "Enter fullscreen";
+  @Input() labelExitFullscreen = "Exit fullscreen";
 
   /** Index of the visible slide, after each change. */
   readonly change = output<number>();
+  /** True when the slider enters fullscreen, false when it leaves. */
+  readonly fullscreenChange = output<boolean>();
 
   @ContentChildren(SlideItem) private items!: QueryList<SlideItem>;
+  @ViewChild("root", { static: true }) private root!: ElementRef<HTMLElement>;
+
+  readonly isFullscreen = signal(false);
+  readonly canFullscreen = signal(false);
+  private readonly document = inject(DOCUMENT);
 
   readonly slides = signal<SlideItem[]>([]);
   readonly activeIndex = signal(0);
@@ -95,7 +116,27 @@ export class SlideContent implements AfterContentInit, OnChanges {
   private dragged = false;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.stopTimer());
+    const onFullscreenChange = () => this.onFullscreenChange();
+    if (this.isBrowser) {
+      this.canFullscreen.set(fullscreenSupported(this.document));
+      FULLSCREEN_EVENTS.forEach((name) => this.document.addEventListener(name, onFullscreenChange));
+    }
+    inject(DestroyRef).onDestroy(() => {
+      this.stopTimer();
+      FULLSCREEN_EVENTS.forEach((name) => this.document.removeEventListener(name, onFullscreenChange));
+    });
+  }
+
+  /** Enters or leaves fullscreen. */
+  toggleFullscreen() {
+    return this.isFullscreen() ? exitFullscreen(this.document) : requestFullscreen(this.root.nativeElement);
+  }
+
+  private onFullscreenChange() {
+    const now = fullscreenElement(this.document) === this.root.nativeElement;
+    if (now === this.isFullscreen()) return;
+    this.isFullscreen.set(now);
+    this.fullscreenChange.emit(now);
   }
 
   get showBullets() {
@@ -180,7 +221,8 @@ export class SlideContent implements AfterContentInit, OnChanges {
     this.startTimer();
   }
 
-  onFocusIn() {
+  onFocusIn(event: FocusEvent) {
+    if (!isKeyboardFocus(event.target)) return;
     this.focused = true;
     this.stopTimer();
   }

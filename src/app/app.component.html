@@ -9,7 +9,7 @@
     </slide-content>
   </nucleus-box>
 
-  <nucleus-box class="example" title="Without navigation">
+  <nucleus-box class="example" title="Without navigation (automatic animation only)">
     <nucleus-code language="html">{{ examples.noNavigation }}</nucleus-code>
     <slide-content name="Example 2">
       <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
@@ -17,25 +17,37 @@
     </slide-content>
   </nucleus-box>
 
-  <nucleus-box class="example" title="Prop animation: time and direction">
+  <nucleus-box class="example" title="Input animation: time and direction">
     <nucleus-code language="html">{{ examples.animation }}</nucleus-code>
-    <slide-content name="Example 3" [nav]="true" [animation]="{ direction: 'prev', time: 10000 }">
+    <slide-content name="Example 3" [nav]="true" [animation]="{ direction: 'prev', time: 3000 }">
       <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
       <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
+      <slide-item title="Modern Office" img="assets/new-york.jpg" [titleHidden]="true" />
     </slide-content>
   </nucleus-box>
 
-  <nucleus-box class="example" title="Prop border">
+  <nucleus-box class="example" title="Input fullscreen">
+    <nucleus-code language="html">{{ examples.fullscreen }}</nucleus-code>
+    <slide-content name="Example 4" [nav]="true" fullscreen (fullscreenChange)="fullscreenOn = $event">
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
+      <slide-item title="Modern Office" img="assets/new-york.jpg" [titleHidden]="true" />
+      <slide-item title="Moto Life" img="assets/motorcycle.jpg" [titleHidden]="true" />
+    </slide-content>
+    <p>Fullscreen: <code>{{ fullscreenOn }}</code>. Press Esc to leave; the arrow keys change slides.</p>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Input border">
     <nucleus-code language="html">{{ examples.border }}</nucleus-code>
-    <slide-content name="Example 4" [nav]="true" border>
+    <slide-content name="Example 5" [nav]="true" border>
       <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
       <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" [actived]="true" />
     </slide-content>
   </nucleus-box>
 
-  <nucleus-box class="example" title="Prop squared">
+  <nucleus-box class="example" title="Input squared">
     <nucleus-code language="html">{{ examples.squared }}</nucleus-code>
-    <slide-content name="Example 5" [nav]="true" border squared>
+    <slide-content name="Example 6" [nav]="true" border squared>
       <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
       <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" [actived]="true" />
     </slide-content>
@@ -43,36 +55,71 @@
 
   <nucleus-box class="example" title="Inputs loop, bullets and height">
     <nucleus-code language="html">{{ examples.options }}</nucleus-code>
-    <slide-content name="Example 6" [loop]="false" bullets [height]="400" [animation]="{ disabled: true }">
+    <slide-content name="Example 7" [loop]="false" bullets [height]="400" [animation]="{ disabled: true }">
       <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
       <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
       <slide-item title="Moto Life" img="assets/motorcycle.jpg" [titleHidden]="true" />
     </slide-content>
+    <p>Without <code>loop</code> the slider stops at the ends; <code>bullets</code> shows the bullets without the arrows.</p>
   </nucleus-box>
 
-  <nucleus-box class="example" title="Ready-made styles: input variant">
-    <nucleus-code language="html">{{ examples.variants }}</nucleus-code>
-    @for (variant of variants; track variant) {
-      <h3>{{ variant }}</h3>
-      <slide-content [name]="'Variant ' + variant" [variant]="variant" [nav]="true" [height]="220">
+  <nucleus-box class="example" title="Inputs pauseOnHover, swipe and keyboard">
+    <nucleus-code language="html">{{ examples.interaction }}</nucleus-code>
+    <slide-content
+      name="Example 8"
+      [nav]="true"
+      [pauseOnHover]="false"
+      [swipe]="false"
+      [keyboard]="false"
+      [animation]="{ time: 3000 }"
+    >
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
+    </slide-content>
+    <p>The animation keeps going under the mouse, dragging does nothing and the arrow keys are ignored.</p>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Output change">
+    <nucleus-code language="html">{{ examples.change }}</nucleus-code>
+    <slide-content name="Example 9" [nav]="true" [animation]="{ disabled: true }" (change)="changeIndex = $event">
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
+      <slide-item title="Moto Life" img="assets/motorcycle.jpg" [titleHidden]="true" />
+    </slide-content>
+    <p>Visible slide: <code>{{ changeIndex }}</code></p>
+  </nucleus-box>
+
+  @for (variant of variants; track variant.name) {
+    <nucleus-box class="example" [title]="'Variant ' + variant.name">
+      <nucleus-code language="html">{{ variantCode(variant.name) }}</nucleus-code>
+      <slide-content [name]="'Variant ' + variant.name" [variant]="variant.name" [nav]="true" fullscreen>
         <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
         <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
         <slide-item title="Modern Office" img="assets/new-york.jpg" [titleHidden]="true" />
       </slide-content>
-    }
-  </nucleus-box>
+      <p>{{ variant.description }}</p>
+    </nucleus-box>
+  }
 
   <nucleus-box class="example" title="Style with CSS variables">
     <nucleus-code language="css">{{ examples.css }}</nucleus-code>
-    <slide-content class="my-slides" name="Example 7" [nav]="true">
+    <slide-content class="my-slides" name="Example 10" [nav]="true">
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item title="Faith in God" img="assets/faveladascriancas.jpg" />
+    </slide-content>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Customize a variant with CSS variables">
+    <nucleus-code language="html">{{ examples.customVariant }}</nucleus-code>
+    <slide-content class="my-glass" name="Example 11" variant="glass" [nav]="true" fullscreen>
       <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
       <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
     </slide-content>
   </nucleus-box>
 
-  <nucleus-box class="example" title="Slides with links">
+  <nucleus-box class="example" title="Slides with links and hidden titles">
     <nucleus-code language="html">{{ examples.link }}</nucleus-code>
-    <slide-content name="Example 8" [nav]="true">
+    <slide-content name="Example 12" [nav]="true">
       <slide-item
         title="slidecontent-angular on npm"
         img="assets/new-york.jpg"
@@ -86,11 +133,14 @@
   <nucleus-box class="example" title="Labels of the buttons">
     <nucleus-code language="html">{{ examples.labels }}</nucleus-code>
     <slide-content
-      name="Exemplo 9"
+      name="Exemplo 13"
       [nav]="true"
+      fullscreen
       labelPrev="Slide anterior"
       labelNext="Próximo slide"
       labelBullet="Ir para o slide"
+      labelFullscreen="Tela cheia"
+      labelExitFullscreen="Sair da tela cheia"
     >
       <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
       <slide-item class="favela" title="Fé em Deus" img="assets/faveladascriancas.jpg" />
@@ -98,10 +148,13 @@
     <p>The buttons show icons: the labels are read by screen readers (aria-label).</p>
   </nucleus-box>
 
+  <nucleus-box class="example" title="NgModule apps">
+    <nucleus-code language="typescript">{{ examples.module }}</nucleus-code>
+  </nucleus-box>
+
   <nucleus-box class="example" title="How it works">
     <p>The <code>slide-item</code> children of <code>slide-content</code> are the slides, in page order. The first one with <code>[actived]="true"</code> starts visible, otherwise the first one.</p>
     <p>Slides change by the buttons, the bullets, a swipe (mouse, pen or touch), the arrow keys or the automatic animation, every 6 seconds by default. A manual change restarts the countdown.</p>
-    <p>The animation pauses while the mouse is over the slider or the focus is inside it, and does not run when the system asks for reduced motion.</p>
-    <p>The <code>(change)</code> output sends the index of the visible slide.</p>
+    <p>The animation pauses while the mouse is over the slider or the keyboard focus is inside it, and does not run when the system asks for reduced motion.</p>
   </nucleus-box>
 </nucleus-angular-app>

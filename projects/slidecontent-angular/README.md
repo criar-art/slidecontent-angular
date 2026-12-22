@@ -66,8 +66,15 @@ In an NgModule app, import `SlideContentAngular` in the module instead.
 | `labelPrev` | `string` | `'Previous slide'` | `aria-label` of the previous button |
 | `labelNext` | `string` | `'Next slide'` | `aria-label` of the next button |
 | `labelBullet` | `string` | `'Go to slide'` | `aria-label` prefix of the bullets (`Go to slide 1`) |
+| `fullscreen` | `boolean` | `false` | Show a button that puts the slider in fullscreen (hidden when the browser has no Fullscreen API, e.g. iPhone) |
+| `labelFullscreen` | `string` | `'Enter fullscreen'` | `aria-label` of the fullscreen button |
+| `labelExitFullscreen` | `string` | `'Exit fullscreen'` | `aria-label` of the fullscreen button in fullscreen |
 
-Output `(change)`: index of the visible slide.
+Outputs:
+- `(change)`: index of the visible slide.
+- `(fullscreenChange)`: `true` when the slider enters fullscreen, `false` when it leaves.
+
+Through `@ViewChild(SlideContent)`: `prev()`, `next()`, `go(index)`, `toggleFullscreen()`, and the `activeIndex()` / `isFullscreen()` signals.
 
 Translate the labels like any other text of your app, for example `i18n-labelPrev labelPrev="Previous slide"`.
 
@@ -118,6 +125,8 @@ CSS variables, set on the slider or any parent (they also customize a variant):
 | `--slidecontent-bullet-height` | `10px` |
 | `--slidecontent-title-color` | inherited |
 | `--slidecontent-title-background` | `rgba(255, 255, 255, 0.2)` |
+| `--slidecontent-fullscreen-background` | `#000` |
+| `--slidecontent-fullscreen-fit` | `contain` (`object-fit` of the images in fullscreen) |
 
 ## Examples
 
@@ -136,11 +145,31 @@ CSS variables, set on the slider or any parent (they also customize a variant):
 </slide-content>
 ```
 
+### Fullscreen
+
+```html
+<slide-content [nav]="true" fullscreen (fullscreenChange)="onFullscreen($event)">...</slide-content>
+```
+
+In fullscreen the slider takes the whole screen and shows the photos whole on a dark background; Esc leaves and the arrow keys change slides.
+
+### Customize a variant
+
+```html
+<slide-content class="my-glass" variant="glass" [nav]="true">...</slide-content>
+```
+
+```css
+.my-glass {
+  --slidecontent-bullet-active-color: #dd0031;
+}
+```
+
 ### How it works
 The `slide-item` children of `slide-content` are the slides, in page order. The first one with `[actived]="true"` starts visible, otherwise the first one.
 A manual change (button, bullet, swipe or arrow key) restarts the animation countdown, and a swipe never opens the link of the slide. The timer only runs in the browser (SSR-safe).
 
-Accessibility: the animation pauses while the mouse is over the slider or the focus is inside it, and does not run when the system asks for reduced motion (`prefers-reduced-motion`). Changes made by the user are announced by screen readers, the automatic ones are not.
+Accessibility: the animation pauses while the mouse is over the slider or the keyboard focus is inside it, and does not run when the system asks for reduced motion (`prefers-reduced-motion`). Changes made by the user are announced by screen readers, the automatic ones are not.
 
 ## Upgrading from 3.0
 
