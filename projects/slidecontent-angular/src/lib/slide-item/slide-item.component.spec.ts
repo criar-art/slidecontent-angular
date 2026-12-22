@@ -34,4 +34,9 @@ describe("SlideItem", () => {
     expect(element.querySelector("h1")).toBeNull();
     expect(element.querySelector("img")!.getAttribute("alt")).toBe("City");
   });
+
+  it("does not show the title as a native tooltip", () => {
+    fixture.detectChanges();
+    expect(element.hasAttribute("title")).toBeFalse();
+  });
 });

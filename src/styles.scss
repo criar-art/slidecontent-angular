@@ -6,3 +6,11 @@
 .favela img {
   filter: saturate(2) brightness(1.2);
 }
+
+.my-slides {
+  --slidecontent-height: 250px;
+  --slidecontent-radius: 24px;
+  --slidecontent-transition: 1s;
+  --slidecontent-button-color: #dd0031;
+  --slidecontent-bullet-active-color: #dd0031;
+}

@@ -41,9 +41,38 @@
     </slide-content>
   </nucleus-box>
 
+  <nucleus-box class="example" title="Inputs loop, bullets and height">
+    <nucleus-code language="html">{{ examples.options }}</nucleus-code>
+    <slide-content name="Example 6" [loop]="false" bullets [height]="400" [animation]="{ disabled: true }">
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
+      <slide-item title="Moto Life" img="assets/motorcycle.jpg" [titleHidden]="true" />
+    </slide-content>
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Ready-made styles: input variant">
+    <nucleus-code language="html">{{ examples.variants }}</nucleus-code>
+    @for (variant of variants; track variant) {
+      <h3>{{ variant }}</h3>
+      <slide-content [name]="'Variant ' + variant" [variant]="variant" [nav]="true" [height]="220">
+        <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+        <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
+        <slide-item title="Modern Office" img="assets/new-york.jpg" [titleHidden]="true" />
+      </slide-content>
+    }
+  </nucleus-box>
+
+  <nucleus-box class="example" title="Style with CSS variables">
+    <nucleus-code language="css">{{ examples.css }}</nucleus-code>
+    <slide-content class="my-slides" name="Example 7" [nav]="true">
+      <slide-item title="Ermelino Matarazzo" img="assets/ermelino.jpg" />
+      <slide-item class="favela" title="Faith in God" img="assets/faveladascriancas.jpg" />
+    </slide-content>
+  </nucleus-box>
+
   <nucleus-box class="example" title="Slides with links">
     <nucleus-code language="html">{{ examples.link }}</nucleus-code>
-    <slide-content name="Example 6" [nav]="true">
+    <slide-content name="Example 8" [nav]="true">
       <slide-item
         title="slidecontent-angular on npm"
         img="assets/new-york.jpg"
@@ -57,7 +86,7 @@
   <nucleus-box class="example" title="Labels of the buttons">
     <nucleus-code language="html">{{ examples.labels }}</nucleus-code>
     <slide-content
-      name="Exemplo 7"
+      name="Exemplo 9"
       [nav]="true"
       labelPrev="Slide anterior"
       labelNext="Próximo slide"
@@ -71,7 +100,8 @@
 
   <nucleus-box class="example" title="How it works">
     <p>The <code>slide-item</code> children of <code>slide-content</code> are the slides, in page order. The first one with <code>[actived]="true"</code> starts visible, otherwise the first one.</p>
-    <p>Slides change by the buttons, the bullets, a swipe (mouse, pen or touch) or the automatic animation, every 6 seconds by default. A manual change restarts the countdown.</p>
+    <p>Slides change by the buttons, the bullets, a swipe (mouse, pen or touch), the arrow keys or the automatic animation, every 6 seconds by default. A manual change restarts the countdown.</p>
+    <p>The animation pauses while the mouse is over the slider or the focus is inside it, and does not run when the system asks for reduced motion.</p>
     <p>The <code>(change)</code> output sends the index of the visible slide.</p>
   </nucleus-box>
 </nucleus-angular-app>

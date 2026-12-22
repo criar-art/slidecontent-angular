@@ -51,8 +51,15 @@ In an NgModule app, import `SlideContentAngular` in the module instead.
 | Input | Type | Default | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | | Accessible name of the slider (`aria-label`) |
-| `nav` | `boolean` | `false` | Show the previous/next buttons and the bullets |
+| `nav` | `boolean` | `false` | Show the previous/next buttons (and the bullets) |
+| `bullets` | `boolean` | same as `nav` | Show the bullets |
 | `animation` | `{ time?, direction?, disabled? }` | `{ time: 6000, direction: 'next' }` | Automatic animation: interval in ms, `'next'` or `'prev'`, or `disabled: true` |
+| `loop` | `boolean` | `true` | Go from the last slide back to the first; without it the arrows stop at the ends and the animation stops at the last slide |
+| `pauseOnHover` | `boolean` | `true` | Pause the animation while the mouse is over the slider |
+| `swipe` | `boolean` | `true` | Change slides by dragging with mouse, pen or touch |
+| `keyboard` | `boolean` | `true` | Change slides with the ← → keys when the focus is in the slider |
+| `height` | `number \| string` | `300px` | Height of the slider (number in px or any CSS length) |
+| `variant` | `'default' \| 'dark' \| 'minimal' \| 'rounded' \| 'glass'` | `'default'` | Ready-made style |
 | `border` | `boolean` | `false` | Border and shadow around the slider |
 | `squared` | `boolean` | `false` | Square corners |
 | `type` | `string` | | Extra class for the root element |
@@ -75,6 +82,43 @@ Translate the labels like any other text of your app, for example `i18n-labelPre
 | `actived` | `boolean` | Starts as the visible slide |
 | `titleHidden` | `boolean` | Hide the title, keeping it as alt text |
 
+`title` is not shown as the native tooltip of the element.
+
+## Styles
+
+Ready-made styles with the `variant` input:
+
+| Variant | Look |
+| --- | --- |
+| `default` | White round buttons and bar bullets |
+| `dark` | Dark background, dark buttons, white active bullet |
+| `minimal` | No button background, thin line bullets, square corners |
+| `rounded` | Large corners, dot bullets with a long active dot |
+| `glass` | Frosted translucent buttons and dot bullets |
+
+```html
+<slide-content variant="glass" [nav]="true">...</slide-content>
+```
+
+CSS variables, set on the slider or any parent (they also customize a variant):
+
+| Variable | Default |
+| --- | --- |
+| `--slidecontent-height` | `300px` |
+| `--slidecontent-max-width` | `1000px` |
+| `--slidecontent-radius` | `10px` |
+| `--slidecontent-background` | `#fff` |
+| `--slidecontent-transition` | `0.3s` |
+| `--slidecontent-button-color` | `#444` |
+| `--slidecontent-button-background` | `#fff` |
+| `--slidecontent-button-border` | `#444` |
+| `--slidecontent-bullet-color` | `#fff` |
+| `--slidecontent-bullet-active-color` | `rgba(68, 68, 68, 0.5)` |
+| `--slidecontent-bullet-width` | `30px` |
+| `--slidecontent-bullet-height` | `10px` |
+| `--slidecontent-title-color` | inherited |
+| `--slidecontent-title-background` | `rgba(255, 255, 255, 0.2)` |
+
 ## Examples
 
 ```html
@@ -94,7 +138,9 @@ Translate the labels like any other text of your app, for example `i18n-labelPre
 
 ### How it works
 The `slide-item` children of `slide-content` are the slides, in page order. The first one with `[actived]="true"` starts visible, otherwise the first one.
-A manual change (button, bullet or swipe) restarts the animation countdown, and a swipe never opens the link of the slide. The timer only runs in the browser (SSR-safe).
+A manual change (button, bullet, swipe or arrow key) restarts the animation countdown, and a swipe never opens the link of the slide. The timer only runs in the browser (SSR-safe).
+
+Accessibility: the animation pauses while the mouse is over the slider or the focus is inside it, and does not run when the system asks for reduced motion (`prefers-reduced-motion`). Changes made by the user are announced by screen readers, the automatic ones are not.
 
 ## Upgrading from 3.0
 

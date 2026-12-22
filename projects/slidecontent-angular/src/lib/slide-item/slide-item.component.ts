@@ -15,6 +15,8 @@ let nextId = 0;
   styleUrls: ["./slide-item.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
+  // The title input must not also become the native tooltip of the element
+  host: { "[attr.title]": "null" },
 })
 export class SlideItem {
   /** Starts as the visible slide. */

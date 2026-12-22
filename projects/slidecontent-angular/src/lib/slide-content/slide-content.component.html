@@ -1,34 +1,54 @@
 <section
   class="slide-content"
-  [class]="type"
+  [class]="[type || '', 'variant-' + (variant || 'default')]"
   [class.border]="border"
   [class.squared]="squared"
+  [class.swipe]="swipe"
+  [style.--slidecontent-height]="heightValue"
   [attr.aria-label]="name || null"
   aria-roledescription="carousel"
   (pointerdown)="onPointerDown($event)"
   (pointermove)="onPointerMove($event)"
   (pointerup)="onPointerUp()"
   (pointercancel)="onPointerUp()"
-  (pointerleave)="onPointerUp()"
+  (pointerenter)="onPointerEnter($event)"
+  (pointerleave)="onPointerLeave()"
+  (focusin)="onFocusIn()"
+  (focusout)="onFocusOut($event)"
+  (keydown)="onKeydown($event)"
   (click)="onClickCapture($event)"
   (dragstart)="$event.preventDefault()"
 >
-  <div class="slide-contents">
+  <div class="slide-contents" [attr.aria-live]="autoplaying() ? 'off' : 'polite'">
     <ng-content />
   </div>
   @if (nav) {
     <div class="slide-navigation">
-      <button class="btn prev" type="button" [attr.aria-label]="labelPrev" (click)="userGo(activeIndex() - 1)">
+      <button
+        class="btn prev"
+        type="button"
+        [attr.aria-label]="labelPrev"
+        [disabled]="!canPrev()"
+        (click)="userGo(activeIndex() - 1)"
+      >
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
         </svg>
       </button>
-      <button class="btn next" type="button" [attr.aria-label]="labelNext" (click)="userGo(activeIndex() + 1)">
+      <button
+        class="btn next"
+        type="button"
+        [attr.aria-label]="labelNext"
+        [disabled]="!canNext()"
+        (click)="userGo(activeIndex() + 1)"
+      >
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path fill="currentColor" d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z" />
         </svg>
       </button>
     </div>
+  }
+  @if (showBullets) {
     <div class="slide-bullets">
       @for (slide of slides(); track slide; let i = $index) {
         <button

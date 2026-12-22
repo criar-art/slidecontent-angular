@@ -1,11 +1,12 @@
-import { Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { SlideContent, SlideContentAnimation } from "./slide-content.component";
+import { SlideContent, SlideContentAnimation, SlideContentVariant } from "./slide-content.component";
 import { SlideItem } from "../slide-item/slide-item.component";
 
 @Component({
   imports: [SlideContent, SlideItem],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <slide-content
       name="Test"
@@ -14,6 +15,12 @@ import { SlideItem } from "../slide-item/slide-item.component";
       [squared]="true"
       type="infinite"
       [animation]="animation"
+      [loop]="loop"
+      [bullets]="bullets"
+      [keyboard]="keyboard"
+      [swipe]="swipe"
+      [height]="height"
+      [variant]="variant"
       labelPrev="Anterior"
       (change)="changes.push($event)"
     >
@@ -27,6 +34,12 @@ class HostComponent {
   nav = true;
   activeB = false;
   animation: SlideContentAnimation | null = { disabled: true };
+  loop = true;
+  bullets?: boolean;
+  keyboard = true;
+  swipe = true;
+  height?: number | string;
+  variant: SlideContentVariant = "default";
   changes: number[] = [];
 }
 
@@ -114,5 +127,103 @@ describe("SlideContent", () => {
     section.dispatchEvent(new PointerEvent("pointerup"));
     fixture.detectChanges();
     expect(activeTitle()).toBe("B");
+  });
+
+  it("stops at the ends without loop", () => {
+    create((host) => (host.loop = false));
+    expect((element.querySelector(".btn.prev") as HTMLButtonElement).disabled).toBeTrue();
+    click(".btn.next");
+    click(".btn.next");
+    expect(activeTitle()).toBe("C");
+    expect((element.querySelector(".btn.next") as HTMLButtonElement).disabled).toBeTrue();
+  });
+
+  it("stops the animation at the end without loop", () => {
+    jasmine.clock().install();
+    try {
+      create((host) => {
+        host.loop = false;
+        host.animation = { time: 1000 };
+      });
+      jasmine.clock().tick(10000);
+      fixture.detectChanges();
+      expect(activeTitle()).toBe("C");
+    } finally {
+      fixture.destroy();
+      jasmine.clock().uninstall();
+    }
+  });
+
+  it("shows the bullets apart from the arrows", () => {
+    create((host) => {
+      host.nav = false;
+      host.bullets = true;
+    });
+    expect(element.querySelector(".btn")).toBeNull();
+    expect(element.querySelectorAll(".bullet").length).toBe(3);
+  });
+
+  it("does not emit change for the current slide", () => {
+    create();
+    click(".bullet:nth-child(1)");
+    expect(fixture.componentInstance.changes).toEqual([]);
+  });
+
+  it("sets the height and the variant", () => {
+    create((host) => {
+      host.height = 400;
+      host.variant = "glass";
+    });
+    const section = element.querySelector(".slide-content") as HTMLElement;
+    expect(section.style.getPropertyValue("--slidecontent-height")).toBe("400px");
+    expect(section.classList).toContain("variant-glass");
+    expect(section.classList).toContain("infinite");
+  });
+
+  it("changes slide with the arrow keys, unless keyboard is off", () => {
+    create();
+    const section = element.querySelector(".slide-content")!;
+    section.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }));
+    fixture.detectChanges();
+    expect(activeTitle()).toBe("B");
+    fixture.componentInstance.keyboard = false;
+    fixture.detectChanges();
+    section.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }));
+    fixture.detectChanges();
+    expect(activeTitle()).toBe("B");
+  });
+
+  it("ignores swipes when swipe is off", () => {
+    create((host) => (host.swipe = false));
+    const section = element.querySelector(".slide-content")!;
+    section.dispatchEvent(new PointerEvent("pointerdown", { button: 0, clientX: 300 }));
+    section.dispatchEvent(new PointerEvent("pointermove", { clientX: 100 }));
+    fixture.detectChanges();
+    expect(activeTitle()).toBe("A");
+  });
+
+  it("pauses the animation while hovered or focused", () => {
+    jasmine.clock().install();
+    try {
+      create((host) => (host.animation = { time: 1000 }));
+      const section = element.querySelector(".slide-content")!;
+      section.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
+      jasmine.clock().tick(3000);
+      fixture.detectChanges();
+      expect(activeTitle()).toBe("A");
+      expect(element.querySelector(".slide-contents")!.getAttribute("aria-live")).toBe("polite");
+      section.dispatchEvent(new PointerEvent("pointerleave"));
+      jasmine.clock().tick(1000);
+      fixture.detectChanges();
+      expect(activeTitle()).toBe("B");
+      expect(element.querySelector(".slide-contents")!.getAttribute("aria-live")).toBe("off");
+      section.dispatchEvent(new FocusEvent("focusin"));
+      jasmine.clock().tick(3000);
+      fixture.detectChanges();
+      expect(activeTitle()).toBe("B");
+    } finally {
+      fixture.destroy();
+      jasmine.clock().uninstall();
+    }
   });
 });

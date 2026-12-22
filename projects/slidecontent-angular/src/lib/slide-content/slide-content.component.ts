@@ -3,6 +3,7 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   ContentChildren,
   DestroyRef,
   inject,
@@ -12,6 +13,7 @@ import {
   PLATFORM_ID,
   QueryList,
   signal,
+  SimpleChanges,
 } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { SlideItem } from "../slide-item/slide-item.component";
@@ -25,8 +27,16 @@ export interface SlideContentAnimation {
   disabled?: boolean;
 }
 
+/** Ready-made styles; "default" keeps the original look. */
+export type SlideContentVariant = "default" | "dark" | "minimal" | "rounded" | "glass";
+
 const DEFAULT_TIME = 6000;
 const SWIPE_DISTANCE = 50;
+
+/** `undefined` keeps "not set" (bullets follows nav), anything else is a boolean. */
+export function optionalBoolean(value: unknown): boolean | undefined {
+  return value === undefined || value === null ? undefined : booleanAttribute(value);
+}
 
 @Component({
   selector: "slide-content",
@@ -39,11 +49,25 @@ export class SlideContent implements AfterContentInit, OnChanges {
   @Input() name?: string;
   /** Extra class for the root element. */
   @Input() type?: string;
-  /** Show the previous/next buttons and the bullets. */
+  /** Show the previous/next buttons (and the bullets, unless `bullets` says otherwise). */
   @Input({ transform: booleanAttribute }) nav = false;
+  /** Show the bullets; follows `nav` when not set. */
+  @Input({ transform: optionalBoolean }) bullets?: boolean;
   @Input({ transform: booleanAttribute }) border = false;
   @Input({ transform: booleanAttribute }) squared = false;
   @Input() animation?: SlideContentAnimation | null;
+  /** Go from the last slide back to the first (and the other way round). */
+  @Input({ transform: booleanAttribute }) loop = true;
+  /** Pause the animation while the mouse is over the slider. */
+  @Input({ transform: booleanAttribute }) pauseOnHover = true;
+  /** Change slides by dragging with mouse, pen or touch. */
+  @Input({ transform: booleanAttribute }) swipe = true;
+  /** Change slides with the arrow keys when the focus is in the slider. */
+  @Input({ transform: booleanAttribute }) keyboard = true;
+  /** Ready-made style: "dark", "minimal", "rounded" or "glass". */
+  @Input() variant: SlideContentVariant = "default";
+  /** Height of the slider: number in px or any CSS length (default 300px). */
+  @Input() height?: number | string;
   @Input() labelPrev = "Previous slide";
   @Input() labelNext = "Next slide";
   @Input() labelBullet = "Go to slide";
@@ -55,15 +79,32 @@ export class SlideContent implements AfterContentInit, OnChanges {
 
   readonly slides = signal<SlideItem[]>([]);
   readonly activeIndex = signal(0);
+  readonly autoplaying = signal(false);
+  private readonly loopSignal = signal(true);
+  readonly canPrev = computed(() => this.slides().length > 1 && (this.loopSignal() || this.activeIndex() > 0));
+  readonly canNext = computed(
+    () => this.slides().length > 1 && (this.loopSignal() || this.activeIndex() < this.slides().length - 1),
+  );
 
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private timer: ReturnType<typeof setInterval> | null = null;
   private started = false;
+  private hovered = false;
+  private focused = false;
   private startX: number | null = null;
   private dragged = false;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.stopTimer());
+  }
+
+  get showBullets() {
+    return this.bullets ?? this.nav;
+  }
+
+  get heightValue() {
+    if (this.height === undefined || this.height === null || this.height === "") return null;
+    return typeof this.height === "number" ? `${this.height}px` : this.height;
   }
 
   ngAfterContentInit() {
@@ -73,34 +114,40 @@ export class SlideContent implements AfterContentInit, OnChanges {
     this.startTimer();
   }
 
-  ngOnChanges() {
-    if (this.started) this.startTimer();
+  ngOnChanges(changes: SimpleChanges) {
+    this.loopSignal.set(this.loop);
+    if (this.started && (changes["animation"] || changes["loop"])) this.startTimer();
   }
 
+  /** Shows the previous slide; returns false when there is nowhere to go. */
   prev() {
-    this.go(this.activeIndex() - 1);
+    return this.go(this.activeIndex() - 1);
   }
 
+  /** Shows the next slide; returns false when there is nowhere to go. */
   next() {
-    this.go(this.activeIndex() + 1);
+    return this.go(this.activeIndex() + 1);
   }
 
+  /** Shows the slide at `index`; returns false when there is nowhere to go. */
   go(index: number) {
-    const slides = this.slides();
-    if (!slides.length) return;
-    const next = ((index % slides.length) + slides.length) % slides.length;
+    const count = this.slides().length;
+    if (!count) return false;
+    const next = this.loop ? ((index % count) + count) % count : Math.min(Math.max(index, 0), count - 1);
+    if (next === this.activeIndex()) return false;
     this.activate(next);
     this.change.emit(next);
+    return true;
   }
 
   /** A manual change restarts the countdown, so the slide does not jump right away. */
   userGo(index: number) {
     this.go(index);
-    this.startTimer();
+    if (this.timer) this.startTimer();
   }
 
   onPointerDown(event: PointerEvent) {
-    if (event.button !== 0) return;
+    if (!this.swipe || event.button !== 0) return;
     this.startX = event.clientX;
     this.dragged = false;
   }
@@ -118,6 +165,36 @@ export class SlideContent implements AfterContentInit, OnChanges {
 
   onPointerUp() {
     this.startX = null;
+  }
+
+  onPointerEnter(event: PointerEvent) {
+    if (!this.pauseOnHover || event.pointerType !== "mouse") return;
+    this.hovered = true;
+    this.stopTimer();
+  }
+
+  onPointerLeave() {
+    this.startX = null;
+    if (!this.hovered) return;
+    this.hovered = false;
+    this.startTimer();
+  }
+
+  onFocusIn() {
+    this.focused = true;
+    this.stopTimer();
+  }
+
+  onFocusOut(event: FocusEvent) {
+    if ((event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) return;
+    this.focused = false;
+    this.startTimer();
+  }
+
+  onKeydown(event: KeyboardEvent) {
+    if (!this.keyboard || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+    event.preventDefault();
+    this.userGo(this.activeIndex() + (event.key === "ArrowLeft" ? -1 : 1));
   }
 
   /** A swipe must not also open the link of the slide under the pointer. */
@@ -147,17 +224,22 @@ export class SlideContent implements AfterContentInit, OnChanges {
     return this.animation?.disabled ? 0 : this.animation?.time ?? DEFAULT_TIME;
   }
 
+  /** The animation pauses while hovered or focused and is off with reduced motion. */
   private startTimer() {
     this.stopTimer();
-    if (!this.isBrowser || this.time <= 0) return;
-    this.timer = setInterval(
-      () => (this.animation?.direction === "prev" ? this.prev() : this.next()),
-      this.time,
-    );
+    if (!this.isBrowser || this.time <= 0 || this.hovered || this.focused) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    this.timer = setInterval(() => {
+      const moved = this.animation?.direction === "prev" ? this.prev() : this.next();
+      // Without loop the animation stops at the end
+      if (!moved) this.stopTimer();
+    }, this.time);
+    this.autoplaying.set(true);
   }
 
   private stopTimer() {
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
+    this.autoplaying.set(false);
   }
 }

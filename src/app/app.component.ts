@@ -35,6 +35,20 @@ export class AppComponent {
     squared: `<slide-content name="Example 5" [nav]="true" border squared>
   ...
 </slide-content>`,
+    options: `<slide-content name="Example 6" [loop]="false" bullets [height]="400" [animation]="{ disabled: true }">
+  ...
+</slide-content>`,
+    variants: `<slide-content variant="dark" [nav]="true">...</slide-content>
+<slide-content variant="minimal" [nav]="true">...</slide-content>
+<slide-content variant="rounded" [nav]="true">...</slide-content>
+<slide-content variant="glass" [nav]="true">...</slide-content>`,
+    css: `.my-slides {
+  --slidecontent-height: 250px;
+  --slidecontent-radius: 24px;
+  --slidecontent-transition: 1s;
+  --slidecontent-button-color: #dd0031;
+  --slidecontent-bullet-active-color: #dd0031;
+}`,
     link: `<slide-item
   title="slidecontent-angular on npm"
   img="assets/new-york.jpg"
@@ -51,6 +65,7 @@ export class AppComponent {
   ...
 </slide-content>`,
   };
+  public readonly variants = ['dark', 'minimal', 'rounded', 'glass'] as const;
   public appVersion = pkg.version;
   public angularVersion = pkg.dependencies['@angular/core'].replace('^', '');
   public configNucleus = {
