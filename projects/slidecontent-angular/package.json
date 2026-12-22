@@ -1,7 +1,10 @@
 {
   "name": "slidecontent-angular",
-  "version": "2.0.2",
+  "version": "3.0.0",
   "author": "lucasferreiralimax (https://github.com/lucasferreiralimax)",
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "repository": "https://github.com/criar-art/slidecontent-angular",
   "bugs": {
     "url": "https://github.com/criar-art/slidecontent-angular/issues"
@@ -16,12 +19,11 @@
     "ui"
   ],
   "peerDependencies": {
-    "@angular/common": "^21.1.0",
-    "@angular/core": "^21.1.0",
+    "@angular/common": "^21.2.0 || ^22.0.0",
+    "@angular/core": "^21.2.0 || ^22.0.0",
     "hammerjs": "^2.0.8"
   },
   "dependencies": {
-    "tslib": "^2.3.0",
     "hammerjs": "^2.0.8"
   },
   "sideEffects": false

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService } from '../../../services/language.service';
 import { LocationStrategy } from '@angular/common';
 
@@ -6,6 +6,7 @@ import { LocationStrategy } from '@angular/common';
     selector: 'app-language',
     templateUrl: './app-language.component.html',
     styleUrl: './app-language.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppLanguageComponent implements OnInit {

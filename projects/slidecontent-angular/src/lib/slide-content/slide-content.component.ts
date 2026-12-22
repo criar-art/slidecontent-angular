@@ -6,6 +6,7 @@ import {
   ViewChild,
   ElementRef,
   Input,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { interval, Subscription } from "rxjs";
 import { takeWhile } from "rxjs/operators";
@@ -15,6 +16,7 @@ import Hammer from 'hammerjs';
     selector: "slide-content",
     templateUrl: "./slide-content.component.html",
     styleUrls: ["./slide-content.component.scss"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SlideContent implements OnInit, AfterViewInit, OnDestroy {
@@ -81,6 +83,9 @@ export class SlideContent implements OnInit, AfterViewInit, OnDestroy {
     this.hammer.on("panstart", (event) => this.onPanStart(event));
     this.hammer.on("pan", (event) => this.onPanMove(event));
     this.hammer.on("panend", (event) => this.onPanEnd(event));
+    // Swipe gestures (previously bound via HammerModule, removed in Angular 22)
+    this.hammer.on("swipeleft", () => this.nextHandler());
+    this.hammer.on("swiperight", () => this.prevHandler());
   }
 
   onPanStart(event: any) {

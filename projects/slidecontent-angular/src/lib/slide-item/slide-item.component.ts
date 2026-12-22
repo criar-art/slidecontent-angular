@@ -1,10 +1,11 @@
-import { Component, OnInit, Input } from "@angular/core";
+import { Component, OnInit, Input, ChangeDetectionStrategy } from "@angular/core";
 import * as uuid from "uuid";
 
 @Component({
     selector: "slide-item",
     templateUrl: "./slide-item.component.html",
     styleUrls: ["./slide-item.component.scss"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SlideItem implements OnInit {
