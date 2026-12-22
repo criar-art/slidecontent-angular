@@ -118,6 +118,7 @@ export class AppModule {}`,
   public angularVersion = pkg.dependencies['@angular/core'].replace('^', '');
   public configNucleus = {
     name: 'slidecontent-angular',
+    packageManagers: ['pnpm', 'yarn', 'bun'],
     github: 'https://github.com/criar-art/slidecontent-angular',
     npm: 'https://www.npmjs.com/package/slidecontent-angular',
     appVersion: this.appVersion,
